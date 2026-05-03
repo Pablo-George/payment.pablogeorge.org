@@ -1,0 +1,22 @@
+<h1>App Management</h1>
+
+<button hx-get="/admin/apps/new" hx-target="#app-form-container" hx-swap="innerHTML" class="btn">Add New App</button>
+
+<div id="app-form-container"></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>App ID</th>
+      <th>API Key</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="apps-list">
+    <% apps.forEach(app => { %>
+      <%- include('partials/app-row', { app }) %>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,49 @@
+<div class="checkout-container">
+  <div class="app-branding">
+    <img src="<%= app.logo_url %>" alt="<%= app.name %> logo" class="app-logo">
+    <h2><%= app.name %></h2>
+  </div>
+
+  <div class="payment-details">
+    <p class="amount">$<%= parseFloat(amount).toFixed(2) %></p>
+  </div>
+
+  <form id="payment-form">
+    <div id="card-element" class="stripe-element"></div>
+    <div id="card-errors" role="alert"></div>
+    <button type="submit" id="submit-button">Pay Now</button>
+  </form>
+
+  <div id="payment-status"></div>
+</div>
+
+<script>
+  const stripe = Stripe('<%= stripePublishableKey %>');
+  const elements = stripe.elements();
+  const cardElement = elements.create('card');
+  cardElement.mount('#card-element');
+
+  const form = document.getElementById('payment-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-button');
+    btn.disabled = true;
+    btn.textContent = 'Processing...';
+
+    const { error, paymentIntent } = await stripe.confirmCardPayment('<%= clientSecret %>', {
+      payment_method: { card: cardElement }
+    });
+
+    const statusDiv = document.getElementById('payment-status');
+    if (error) {
+      statusDiv.innerHTML = '<p class="error">' + error.message + '</p>';
+      btn.disabled = false;
+      btn.textContent = 'Pay Now';
+    } else {
+      statusDiv.innerHTML = '<p class="success">Payment successful! Redirecting...</p>';
+      setTimeout(() => {
+        window.location.href = '/checkout/success?transaction_id=<%= transactionId %>';
+      }, 1500);
+    }
+  });
+</script>

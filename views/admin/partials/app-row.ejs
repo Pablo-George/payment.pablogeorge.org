@@ -1,0 +1,13 @@
+<tr id="app-<%= app.app_id %>">
+  <td>
+    <img src="<%= app.logo_url %>" alt="<%= app.name %>" height="30">
+    <%= app.name %>
+  </td>
+  <td><code><%= app.app_id %></code></td>
+  <td><code><%= app.api_key %></code></td>
+  <td><%= app.active ? 'Active' : 'Inactive' %></td>
+  <td>
+    <button hx-get="/admin/apps/<%= app.app_id %>/edit" hx-target="#app-form-container" class="btn-sm">Edit</button>
+    <button hx-delete="/admin/apps/<%= app.app_id %>" hx-target="#app-<%= app.app_id %>" hx-swap="outerHTML" class="btn-sm btn-danger">Delete</button>
+  </td>
+</tr>

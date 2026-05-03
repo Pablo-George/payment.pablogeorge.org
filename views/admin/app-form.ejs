@@ -1,0 +1,16 @@
+<form hx-<%= app ? 'put' : 'post' %>="/admin/apps<%= app ? '/' + app.app_id : '' %>"
+      hx-target="<%= app ? '#app-' + app.app_id : '#apps-list' %>"
+      hx-swap="<%= app ? 'outerHTML' : 'beforeend' %>"
+      class="app-form">
+  <h3><%= app ? 'Edit' : 'Add' %> App</h3>
+
+  <label>Name: <input type="text" name="name" value="<%= app ? app.name : '' %>" required></label>
+  <label>Logo URL: <input type="text" name="logo_url" value="<%= app ? app.logo_url : '' %>" required></label>
+  <label>Return URL Pattern: <input type="text" name="return_url_pattern" value="<%= app ? app.return_url_pattern : '' %>" required placeholder="https://app.com/*"></label>
+  <% if (app) { %>
+    <label>Active: <input type="checkbox" name="active" <%= app.active ? 'checked' : '' %> value="1"></label>
+  <% } %>
+
+  <button type="submit"><%= app ? 'Update' : 'Create' %> App</button>
+  <button type="button" hx-get="/admin" hx-target="#app-form-container" hx-swap="innerHTML">Cancel</button>
+</form>
